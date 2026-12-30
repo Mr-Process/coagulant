@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="coagulant — Effects on a millisecond timeline you can tick.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16051a"/>
+      <stop offset="1" stop-color="#2a0b31"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="1200" height="220" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="220" fill="url(#bg)"/>
+    <path d="M760 110 L760 80 L784 140 L808 80 L832 140 L856 80 L880 140 L904 80 L928 140 L952 80 L976 140 L1000 80 L1024 140 L1048 80 L1072 140 L1096 80 L1120 140 L1144 80 L1168 140 L1192 80 " fill="none" stroke="#e879f9" opacity=".3" stroke-width="3"/>
+    <g transform="translate(48,54) scale(1.0)">
+      <rect width="112" height="112" rx="26" fill="#16051a"/>
+      <rect x="2" y="2" width="108" height="108" rx="24" fill="none" stroke="#e879f9" stroke-width="2" opacity=".35"/>
+      <path d="M18 56 h76" stroke="#e879f9" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="56" r="7" fill="#e879f9"/><circle cx="52" cy="56" r="7" fill="#e879f9"/><circle cx="74" cy="56" r="7" fill="none" stroke="#e879f9" stroke-width="5"/><path d="M74 34 v14" stroke="#e879f9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <text x="196" y="112" fill="#ffffff" font-size="66" font-weight="700" font-family="Menlo, Monaco, Consolas, monospace">coagulant</text>
+    <text x="200" y="158" fill="#f5d0fe" font-size="22" font-family="-apple-system, Helvetica, Arial, sans-serif">Effects on a millisecond timeline you can tick.</text>
+    <text x="200" y="190" fill="#e879f9" font-size="13" font-family="Menlo, Monaco, Consolas, monospace" letter-spacing="2">BLOOD 0.0.26 · MIT · v0.1.0</text>
+  </g>
+</svg>

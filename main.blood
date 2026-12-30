@@ -1,0 +1,60 @@
+// Copyright (c) 2026 NovaTerra Ventures LLC
+// SPDX-License-Identifier: MIT
+
+namespace blood_effecttimeline
+
+/// One effect call on the timeline.
+pub struct Effect {
+    at_ms: u64
+    name: str
+    detail: str
+}
+
+fn sample() -> Vec<Effect> {
+    let v: Vec<Effect> = Vec.new()
+    v.push(Effect { at_ms: 0u64, name: "fs.read", detail: "config.toml" })
+    v.push(Effect { at_ms: 12u64, name: "net.get", detail: "https://local.test/" })
+    v.push(Effect { at_ms: 40u64, name: "clock.now", detail: "wall" })
+    v.push(Effect { at_ms: 75u64, name: "fs.write", detail: "out.bin" })
+    v
+}
+
+@derive(Copy)
+enum Msg { Tick }
+
+pub struct State {
+    tick: u64
+}
+
+fn draw(s: State, mut v: tui.View<Msg>) {
+    v.col(tui.Box { padding: .all(1) }) { mut v =>
+        v.text("Effect timeline", .{ bold: true })
+        for e in sample() {
+            let bar = if e.at_ms + 5u64 <= s.tick * 25u64 { "==" } else { "--" }
+            v.text("${e.at_ms} ms  ${bar}  ${e.name}  ${e.detail}")
+        }
+        v.button("tick", "Tick 25 ms", .Tick)
+    }
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        std.sys.Stdio.write_out("blood-effecttimeline: run `blood test`\n")?
+    }
+}
+
+test "the timeline lists the fs.read effect" {
+    let state = State { tick: 0 }
+    let app = tui.TestApp.new<Msg>(70, 12)
+    app.draw { mut v => draw(state, mut v) }
+    assert app.contains("fs.read")
+    assert app.contains("0 ms")
+    assert app.contains("net.get")
+}
+
+test "a tick moves the first bar forward" {
+    let state = State { tick: 1 }
+    let app = tui.TestApp.new<Msg>(70, 12)
+    app.draw { mut v => draw(state, mut v) }
+    assert app.contains("==  fs.read")
+}
